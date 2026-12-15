@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # KineLab — Pembelajaran Interaktif Fisika
 
 KineLab adalah aplikasi pembelajaran berbasis web untuk membantu siswa memahami konsep kinematika, terutama Gerak Lurus Beraturan (GLB) dan Gerak Lurus Berubah Beraturan (GLBB), melalui materi, simulasi, kelas, dan kuis.
@@ -129,3 +130,7 @@ Password tidak dapat ditampilkan kembali. Admin dapat menetapkan password baru m
 - Pastikan server dijalankan dari folder `Kine-Lab-Proyek-DB/server/`, sehingga Node.js membaca `.env` yang benar.
 - Jika baru mengubah file `.env`, hentikan lalu jalankan ulang server.
 - Jangan mengirim isi `.env` atau password ke orang lain saat meminta bantuan.
+=======
+# KINELAB
+KineLab - Kinematics for Physics
+>>>>>>> a8e2ca277b0e86cd2bed84968727176deefb6b5d
