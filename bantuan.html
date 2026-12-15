@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bantuan KineLab</title>
+  <link rel="icon" type="image/png" href="kinelab-ikon.png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="CSS/style.css?v=15" rel="stylesheet">
+  <link href="CSS/bantuan.css?v=1" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-dark jalan">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html" aria-label="Kembali ke KineLab">
+        <img class="logo-navbar" src="kinelab-logo.png" alt="KineLab — Kinematika dan Laboratorium Fisika">
+      </a>
+      <a class="btn btn-outline-light tombol-kembali" href="index.html">Kembali ke KineLab</a>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <header class="bantuan-hero">
+      <span class="bantuan-kicker">PANDUAN KINELAB</span>
+      <h1>Belajar dan mengajar jadi lebih mudah</h1>
+      <p>Ikuti panduan singkat sesuai kebutuhanmu. Kamu bisa kembali ke panduan ini kapan saja dari menu profil.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="index.html#simulasi">Coba simulasi</a>
+        <a class="btn btn-outline-primary" href="index.html#materi">Lihat materi dasar</a>
+      </div>
+    </header>
+
+    <nav class="pilihan-panduan" aria-label="Pilih panduan">
+      <a href="#tamu"><span>01</span><strong>Mulai sebagai tamu</strong></a>
+      <a href="#simulasi"><span>02</span><strong>Simulasi GLB &amp; GLBB</strong></a>
+      <a href="#siswa"><span>03</span><strong>Panduan siswa</strong></a>
+      <a href="#guru"><span>04</span><strong>Panduan guru</strong></a>
+    </nav>
+
+    <div class="isi-panduan">
+      <section id="tamu" class="kartu-panduan">
+        <div class="judul-panduan">
+          <span class="nomor-panduan">01</span>
+          <div>
+            <p class="label-panduan">AKSES DASAR</p>
+            <h2>Mulai sebagai tamu</h2>
+          </div>
+        </div>
+        <p>Tanpa masuk akun, kamu tetap bisa membaca materi dasar GLB/GLBB dan mencoba simulasi. Materi yang dibuat guru, kelas, serta kuis hanya dapat diakses setelah masuk sebagai siswa.</p>
+        <a class="tautan-panduan" href="index.html#materi">Buka materi dan simulasi <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section id="simulasi" class="kartu-panduan">
+        <div class="judul-panduan">
+          <span class="nomor-panduan">02</span>
+          <div>
+            <p class="label-panduan">PRAKTIK FISIKA</p>
+            <h2>Menggunakan simulasi</h2>
+          </div>
+        </div>
+        <ol class="langkah-panduan">
+          <li>Pilih <strong>GLB</strong> atau <strong>GLBB</strong>, lalu isi posisi awal, kecepatan, dan waktu.</li>
+          <li>Untuk GLBB, isi percepatan. Tekan <strong>Jalankan</strong> untuk melihat gerak, grafik, dan hasil hitung.</li>
+          <li>Gunakan <strong>Jeda</strong> atau <strong>Ulangi</strong> untuk mengatur animasi. Opsi bandingkan menampilkan GLB bersama GLBB.</li>
+          <li>Untuk melihat benda berbalik arah, gunakan kecepatan dan percepatan yang berlawanan tanda, misalnya <code>v₀ = 10</code> dan <code>a = -4</code>. Jangan centang mode pengereman.</li>
+        </ol>
+        <div class="catatan-panduan"><strong>Bedakan hasilnya:</strong> perpindahan <em>s</em> menunjukkan perubahan posisi beserta arahnya, sedangkan <strong>Jarak tempuh</strong> menghitung seluruh lintasan, termasuk setelah benda berbalik.</div>
+      </section>
+
+      <section id="siswa" class="kartu-panduan">
+        <div class="judul-panduan">
+          <span class="nomor-panduan">03</span>
+          <div>
+            <p class="label-panduan">RUANG BELAJAR</p>
+            <h2>Panduan siswa</h2>
+          </div>
+        </div>
+        <ol class="langkah-panduan">
+          <li>Daftar sebagai <strong>Siswa</strong>. Setelah berhasil, akun langsung masuk.</li>
+          <li>Pilih <strong>Dashboard</strong> dari menu profil, lalu buka tab <strong>Kelas</strong>.</li>
+          <li>Masukkan kode yang diberikan guru dan tekan <strong>Gabung kelas</strong>. Akses kelas aktif setelah guru menyetujui permintaanmu.</li>
+          <li>Buka tab <strong>Materi</strong> untuk belajar. Materi dapat berisi teks, file, atau video YouTube; tandai selesai setelah dipelajari.</li>
+          <li>Buka tab <strong>Kuis</strong> untuk mulai mengerjakan kuis kelas. Perhatikan penghitung waktu dan kirim jawaban sebelum waktu habis.</li>
+          <li>Lihat hasil di tab <strong>Nilai &amp; progres</strong>.</li>
+        </ol>
+      </section>
+
+      <section id="guru" class="kartu-panduan">
+        <div class="judul-panduan">
+          <span class="nomor-panduan">04</span>
+          <div>
+            <p class="label-panduan">PENGELOLAAN KELAS</p>
+            <h2>Panduan guru</h2>
+          </div>
+        </div>
+        <ol class="langkah-panduan">
+          <li>Daftar sebagai <strong>Guru</strong>, lalu pilih <strong>Dashboard</strong> dari menu profil.</li>
+          <li>Di tab <strong>Kelas &amp; nilai</strong>, buat kelas dan bagikan kode kelas kepada siswa.</li>
+          <li>Tinjau permintaan bergabung. Siswa baru dapat mengakses kelas setelah kamu menyetujuinya.</li>
+          <li>Di tab <strong>Materi</strong>, tulis isi materi, tambahkan tautan YouTube, unggah file yang didukung, atau gabungkan semuanya. Terbitkan materi agar dapat dilihat siswa.</li>
+          <li>Di <strong>Bank soal</strong>, buat soal pilihan ganda atau isian singkat. Lalu susun kuis untuk kelas, pilih soal, durasi, kesempatan, dan nilai tuntas.</li>
+          <li>Pantau nilai dan progres siswa melalui tab <strong>Kelas &amp; nilai</strong>.</li>
+        </ol>
+        <div class="catatan-panduan"><strong>Lampiran materi:</strong> JPG, PNG, MP3, atau MP4 hingga 50 MB per file. PDF, Word, dan PowerPoint juga tetap didukung.</div>
+      </section>
+
+      <section class="kartu-panduan kartu-akun">
+        <div class="judul-panduan">
+          <span class="ikon-panduan" aria-hidden="true">◎</span>
+          <div>
+            <p class="label-panduan">AKUN &amp; PROFIL</p>
+            <h2>Pengaturan akun</h2>
+          </div>
+        </div>
+        <p>Buka menu foto profil di kanan atas, lalu pilih <strong>Pengaturan</strong> untuk mengganti nama atau foto profil. Pilih <strong>Keluar</strong> jika ingin mengakhiri sesi atau berganti akun.</p>
+      </section>
+    </div>
+
+    <footer class="bantuan-footer">
+      <p>Masih bingung? Kembali ke aplikasi dan coba langkahnya satu per satu.</p>
+      <a class="btn btn-primary" href="index.html">Kembali ke KineLab</a>
+    </footer>
+  </main>
+</body>
+</html>

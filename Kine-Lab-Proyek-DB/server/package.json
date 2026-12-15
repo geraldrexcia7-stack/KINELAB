@@ -1,0 +1,15 @@
+{
+  "name": "kinelab-server",
+  "private": true,
+  "scripts": {
+    "admin": "node --env-file=.env buat-admin.js",
+    "start": "node --env-file=.env server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.11.0"
+  }
+}

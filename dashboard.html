@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dasbor KineLab</title>
+  <link rel="icon" type="image/png" href="kinelab-ikon.png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="CSS/style.css" rel="stylesheet">
+  <link href="CSS/dashboard.css?v=6" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark jalan">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/" aria-label="KineLab - Beranda">
+      <img class="logo-navbar" src="kinelab-logo.png" alt="KineLab — Kinematika dan Laboratorium Fisika">
+    </a>
+    <div class="d-flex align-items-center gap-3">
+      <span id="identitas-pengguna" class="identitas-pengguna"></span>
+      <div class="akun-navbar">
+        <button id="buka-profil" class="avatar-button" type="button" aria-label="Menu akun" aria-haspopup="true" aria-expanded="false" aria-controls="menu-akun-dashboard">
+          <span id="inisial-profil" aria-hidden="true">K</span>
+          <img id="avatar-navbar" class="d-none" alt="">
+        </button>
+        <div id="menu-akun-dashboard" class="menu-akun d-none" aria-label="Menu akun">
+          <a href="bantuan.html">Bantuan</a>
+          <button id="aksi-pengaturan-profil" type="button">Pengaturan</button>
+          <button id="keluar" type="button">Keluar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4 py-lg-5">
+  <header class="dashboard-header mb-4">
+    <span id="label-peran" class="dashboard-kicker"></span>
+    <h1 id="judul-dashboard" class="h2 mb-2"></h1>
+    <p id="deskripsi-dashboard" class="mb-0 text-secondary"></p>
+  </header>
+  <div id="pesan-dashboard" class="alert d-none" role="status" aria-live="polite"></div>
+  <nav id="navigasi-dashboard" class="nav nav-pills dashboard-tabs mb-4" aria-label="Navigasi dasbor"></nav>
+
+  <section id="panel-ringkasan" class="dashboard-panel" aria-labelledby="tab-ringkasan">
+    <div id="ringkasan-kartu" class="row g-3 mb-4"></div>
+    <div id="ringkasan-kelas-siswa" class="dashboard-card mb-4 d-none">
+      <div class="d-flex align-items-start justify-content-between gap-3 flex-wrap">
+        <div>
+          <h2 class="h5 mb-1">Kelas saya</h2>
+          <p class="text-secondary mb-0">Kelas yang sudah disetujui Guru akan tampil di sini.</p>
+        </div>
+        <button id="buka-tab-kelas" class="btn btn-outline-primary" type="button">Lihat kelas</button>
+      </div>
+      <div id="kelas-ringkasan" class="row g-3 mt-1"></div>
+    </div>
+    <div class="dashboard-card">
+      <div class="d-flex align-items-start justify-content-between gap-3 flex-wrap">
+        <div>
+          <h2 class="h5 mb-1">Materi terbaru</h2>
+          <p class="text-secondary mb-0">Materi tersedia</p>
+        </div>
+        <a class="btn btn-outline-primary" href="/#materi">Materi dan simulasi</a>
+      </div>
+      <div id="materi-ringkasan" class="row g-3 mt-1"></div>
+    </div>
+  </section>
+
+  <section id="panel-kelas" class="dashboard-panel d-none">
+    <div class="dashboard-card mb-4">
+      <h2 class="h5">Bergabung ke kelas</h2>
+      <p class="text-secondary">Minta kode kelas kepada guru, lalu masukkan di bawah ini.</p>
+      <form id="form-gabung" class="row g-2 align-items-end">
+        <div class="col-sm-8 col-md-5">
+          <label class="form-label" for="kode-kelas">Kode kelas</label>
+          <input id="kode-kelas" class="form-control" maxlength="10" required autocomplete="off">
+        </div>
+        <div class="col-sm-4 col-md-auto"><button class="btn btn-primary" type="submit">Gabung kelas</button></div>
+      </form>
+    </div>
+    <div class="dashboard-card">
+      <h2 class="h5">Kelas saya</h2>
+      <div id="kelas-siswa" class="row g-3"></div>
+    </div>
+    <div class="dashboard-card mt-4">
+      <h2 class="h5">Status permintaan bergabung</h2>
+      <p class="text-secondary">Kelas akan muncul di daftar kelas setelah Guru menyetujui permintaanmu.</p>
+      <div id="permintaan-kelas-siswa" class="stack-list"></div>
+    </div>
+  </section>
+
+  <section id="panel-materi" class="dashboard-panel d-none">
+    <div class="dashboard-card">
+      <h2 class="h5">Materi pembelajaran</h2>
+      <p class="text-secondary">Pilih materi untuk dibaca. Progres tersimpan setelah kamu menandainya selesai.</p>
+      <div id="materi-siswa" class="row g-3"></div>
+    </div>
+  </section>
+
+  <section id="panel-kuis" class="dashboard-panel d-none">
+    <div class="dashboard-card">
+      <h2 class="h5">Kuis kelas</h2>
+      <p class="text-secondary">Kuis hanya tersedia untuk siswa yang sudah bergabung ke kelas terkait.</p>
+      <div id="kuis-siswa" class="stack-list"></div>
+      <div id="area-kuis" class="quiz-runner d-none" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="panel-progres" class="dashboard-panel d-none">
+    <div class="row g-3">
+      <div class="col-lg-6"><div class="dashboard-card h-100">
+        <h2 class="h5">Nilai kuis</h2>
+        <div id="nilai-siswa" class="stack-list"></div>
+      </div></div>
+      <div class="col-lg-6"><div class="dashboard-card h-100">
+        <h2 class="h5">Progres materi</h2>
+        <div id="progres-siswa" class="stack-list"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="panel-guru-kelas" class="dashboard-panel d-none">
+    <div class="dashboard-card mb-4">
+      <h2 class="h5">Buat kelas</h2>
+      <form id="form-buat-kelas" class="row g-2 align-items-end">
+        <div class="col-sm-8 col-md-6">
+          <label class="form-label" for="nama-kelas">Nama kelas</label>
+          <input id="nama-kelas" class="form-control" maxlength="60" required>
+        </div>
+        <div class="col-sm-4 col-md-auto"><button class="btn btn-primary" type="submit">Buat kelas</button></div>
+      </form>
+    </div>
+    <div class="dashboard-card mb-4">
+      <h2 class="h5">Permintaan bergabung</h2>
+      <p class="text-secondary">Tinjau permintaan siswa sebelum mereka dapat mengakses kelas.</p>
+      <div id="permintaan-kelas-guru" class="stack-list"></div>
+    </div>
+    <div class="dashboard-card mb-4">
+      <h2 class="h5">Kelas yang dikelola</h2>
+      <div id="kelas-guru" class="row g-3"></div>
+    </div>
+    <div class="dashboard-card">
+      <h2 class="h5">Nilai dan progres siswa</h2>
+      <label class="form-label" for="pilih-kelas-nilai">Pilih kelas</label>
+      <select id="pilih-kelas-nilai" class="form-select dashboard-select mb-3"></select>
+      <div id="ringkasan-kelas-guru"></div>
+    </div>
+  </section>
+
+  <section id="panel-guru-materi" class="dashboard-panel d-none">
+    <div class="dashboard-card mb-4">
+      <h2 id="judul-form-materi" class="h5">Tambah materi</h2>
+      <form id="form-materi" class="row g-3">
+        <input id="materi-id" type="hidden">
+        <div class="col-md-7">
+          <label class="form-label" for="materi-judul">Judul</label>
+          <input id="materi-judul" class="form-control" maxlength="150" required>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label" for="materi-topik">Topik</label>
+          <select id="materi-topik" class="form-select"><option value="glb">GLB</option><option value="glbb">GLBB</option></select>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="materi-isi">Isi materi (opsional jika melampirkan file)</label>
+          <textarea id="materi-isi" class="form-control" rows="6" maxlength="200000"></textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="materi-lampiran">Lampiran materi (opsional)</label>
+          <input id="materi-lampiran" class="form-control" type="file"
+            accept=".jpg,.jpeg,.png,.mp3,.mp4,.pdf,.doc,.docx,.ppt,.pptx,image/jpeg,image/png,audio/mpeg,video/mp4,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+          <p class="form-text mb-1">JPG, PNG, MP3, MP4, PDF, Word, atau PowerPoint. Maksimal 50 MB per file. Materi dapat berupa teks, file, atau keduanya.</p>
+          <p id="nama-lampiran-terpilih" class="small text-secondary mb-0 d-none"></p>
+          <div id="lampiran-materi-tersimpan" class="d-none mt-2">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <span id="nama-lampiran-tersimpan" class="small text-secondary"></span>
+              <button id="buka-lampiran-tersimpan" class="btn btn-outline-primary btn-sm" type="button">Buka lampiran</button>
+            </div>
+            <label class="form-check mt-2">
+              <input id="hapus-lampiran-materi" class="form-check-input" type="checkbox">
+              <span class="form-check-label">Hapus lampiran saat menyimpan</span>
+            </label>
+          </div>
+          <p id="pesan-lampiran-materi" class="small text-danger mb-0 d-none" role="alert"></p>
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <label class="form-check align-self-center me-auto"><input id="materi-terbit" class="form-check-input" type="checkbox">
+            <span class="form-check-label">Terbitkan untuk siswa</span></label>
+          <button class="btn btn-primary" type="submit">Simpan materi</button>
+          <button id="batal-materi" class="btn btn-outline-secondary d-none" type="button">Batal</button>
+        </div>
+        <p class="form-text col-12 mt-0">Materi terbit hanya dapat diakses oleh pengguna dengan akun siswa. Tamu tidak dapat melihatnya.</p>
+      </form>
+    </div>
+    <div class="dashboard-card"><h2 class="h5">Materi saya</h2><div id="daftar-materi-guru" class="stack-list"></div></div>
+  </section>
+
+  <section id="panel-guru-soal" class="dashboard-panel d-none">
+    <div class="dashboard-card mb-4">
+      <h2 id="judul-form-soal" class="h5">Tambah soal</h2>
+      <form id="form-soal" class="row g-3">
+        <input id="soal-id" type="hidden">
+        <div class="col-md-6">
+          <label class="form-label" for="soal-topik">Topik</label>
+          <select id="soal-topik" class="form-select"><option value="glb">GLB</option><option value="glbb">GLBB</option></select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="soal-jenis">Jenis soal</label>
+          <select id="soal-jenis" class="form-select"><option value="pilihan_ganda">Pilihan ganda</option><option value="isian_singkat">Isian singkat</option></select>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="soal-pertanyaan">Pertanyaan</label>
+          <textarea id="soal-pertanyaan" class="form-control" rows="3" maxlength="2000" required></textarea>
+        </div>
+        <div id="pilihan-soal-wrap" class="col-md-6">
+          <label class="form-label" for="soal-pilihan">Pilihan (satu per baris, 2–6 pilihan)</label>
+          <textarea id="soal-pilihan" class="form-control" rows="4"></textarea>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="soal-kunci">Kunci jawaban</label>
+          <input id="soal-kunci" class="form-control" maxlength="255" required>
+          <p id="soal-kunci-bantuan" class="form-text mb-0"></p>
+        </div>
+        <div id="soal-toleransi-wrap" class="col-md-6">
+          <label class="form-label mt-2" for="soal-toleransi">Toleransi jawaban angka (%)</label>
+          <input id="soal-toleransi" class="form-control" type="number" min="0" max="100" step="0.1" value="1">
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="soal-pembahasan">Pembahasan</label>
+          <textarea id="soal-pembahasan" class="form-control" rows="3" maxlength="5000" required></textarea>
+        </div>
+        <div class="col-12 d-flex justify-content-end gap-2">
+          <button class="btn btn-primary" type="submit">Simpan soal</button>
+          <button id="batal-soal" class="btn btn-outline-secondary d-none" type="button">Batal</button>
+        </div>
+      </form>
+    </div>
+    <div class="dashboard-card"><h2 class="h5">Bank soal</h2><div id="daftar-soal-guru" class="stack-list"></div></div>
+  </section>
+
+  <section id="panel-guru-kuis" class="dashboard-panel d-none">
+    <div class="dashboard-card mb-4">
+      <h2 class="h5">Buat kuis untuk kelas</h2>
+      <form id="form-kuis" class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="kuis-kelas">Kelas</label>
+          <select id="kuis-kelas" class="form-select" required></select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="kuis-judul">Judul kuis</label>
+          <input id="kuis-judul" class="form-control" maxlength="150" required>
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label" for="kuis-durasi">Durasi (menit)</label>
+          <input id="kuis-durasi" class="form-control" type="number" min="1" max="180" value="20" required>
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label" for="kuis-kesempatan">Kesempatan</label>
+          <input id="kuis-kesempatan" class="form-control" type="number" min="1" max="10" value="3" required>
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label" for="kuis-tuntas">Nilai tuntas</label>
+          <input id="kuis-tuntas" class="form-control" type="number" min="0" max="100" value="75" required>
+        </div>
+        <div class="col-12"><label class="form-check"><input id="kuis-acak" class="form-check-input" type="checkbox">
+          <span class="form-check-label">Acak urutan soal</span></label></div>
+        <fieldset class="col-12">
+          <legend class="form-label">Pilih soal dari bank</legend>
+          <div id="pilihan-kuis" class="question-picker"></div>
+        </fieldset>
+        <div class="col-12 d-flex justify-content-end"><button class="btn btn-primary" type="submit">Terbitkan kuis</button></div>
+      </form>
+    </div>
+    <div class="dashboard-card"><h2 class="h5">Kuis saya</h2><div id="daftar-kuis-guru" class="stack-list"></div></div>
+  </section>
+
+  <section id="panel-admin-pengguna" class="dashboard-panel d-none">
+    <div class="dashboard-card mb-4">
+      <h2 class="h5">Buat akun</h2>
+      <form id="form-admin-pengguna" class="row g-3">
+        <div class="col-md-4"><label class="form-label" for="admin-nama">Nama</label><input id="admin-nama" class="form-control" maxlength="100" required></div>
+        <div class="col-md-4"><label class="form-label" for="admin-email">Email</label><input id="admin-email" type="email" class="form-control" required></div>
+        <div class="col-md-4"><label class="form-label" for="admin-sandi">Kata sandi (min. 8)</label><input id="admin-sandi" type="password" class="form-control" minlength="8" maxlength="72" required></div>
+        <div class="col-md-4"><label class="form-label" for="admin-peran">Peran</label><select id="admin-peran" class="form-select"><option value="siswa">Siswa</option><option value="guru">Guru</option><option value="admin">Admin</option></select></div>
+        <div class="col-md-4"><label class="form-label" for="admin-status">Status</label><select id="admin-status" class="form-select"><option value="aktif">Aktif</option><option value="belum_verifikasi">Menunggu persetujuan</option><option value="nonaktif">Nonaktif</option></select></div>
+        <div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary w-100" type="submit">Buat akun</button></div>
+      </form>
+    </div>
+    <div class="dashboard-card">
+      <div class="d-flex gap-3 align-items-center justify-content-between flex-wrap mb-3">
+        <h2 class="h5 mb-0">Pengguna</h2>
+        <input id="cari-pengguna" class="form-control search-input" type="search" placeholder="Cari nama atau email" aria-label="Cari pengguna">
+      </div>
+      <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="tabel-pengguna"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="panel-admin-log" class="dashboard-panel d-none">
+    <div class="dashboard-card"><h2 class="h5">Aktivitas terbaru</h2><div id="daftar-log" class="stack-list"></div></div>
+  </section>
+</main>
+<dialog id="dialog-profil" class="dialog-profil" aria-labelledby="judul-profil">
+  <form id="form-profil">
+    <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+      <div>
+        <h2 id="judul-profil" class="h5 mb-1">Pengaturan profil</h2>
+        <p class="text-secondary mb-0">Perbarui foto dan nama akunmu.</p>
+      </div>
+      <button id="tutup-profil" class="btn-close" type="button" aria-label="Tutup"></button>
+    </div>
+    <div class="profile-photo-editor">
+      <div id="pratinjau-foto-profil-wrap" class="profile-photo-preview">
+        <span id="inisial-profil-preview" aria-hidden="true">K</span>
+        <img id="foto-profil-preview" class="d-none" alt="Pratinjau foto profil">
+      </div>
+      <div id="editor-potong-foto" class="profile-photo-crop d-none">
+        <canvas id="kanvas-potong-foto" width="512" height="512" aria-label="Geser foto untuk menyesuaikan area potong"></canvas>
+        <div class="profile-photo-crop-controls">
+          <label for="zoom-foto-profil">Zoom <output id="nilai-zoom-foto-profil">100%</output></label>
+          <input id="zoom-foto-profil" class="form-range" type="range" min="1" max="3" step="0.05" value="1">
+          <label for="rotasi-foto-profil">Sudut rotasi <output id="nilai-rotasi-foto-profil">0°</output></label>
+          <input id="rotasi-foto-profil" class="form-range" type="range" min="-180" max="180" step="1" value="0">
+        </div>
+        <div class="profile-photo-crop-actions">
+          <button id="atur-ulang-potong-foto" class="btn btn-outline-secondary btn-sm" type="button">Atur ulang</button>
+          <button id="gunakan-potongan-foto" class="btn btn-primary btn-sm" type="button">Gunakan foto</button>
+          <button id="batalkan-potongan-foto" class="btn btn-outline-secondary btn-sm" type="button">Batal</button>
+        </div>
+        <p class="small text-secondary mb-0">Geser foto di dalam lingkaran, lalu atur zoom dan rotasi sebelum menggunakannya.</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button id="pilih-foto-profil" class="btn btn-outline-primary btn-sm" type="button">Pilih foto</button>
+        <button id="hapus-foto-profil" class="btn btn-outline-secondary btn-sm" type="button">Hapus foto</button>
+      </div>
+      <input id="file-foto-profil" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp">
+      <p class="small text-secondary mb-0">JPG, PNG, atau WEBP. Foto dapat dipotong dan disesuaikan sebelum disimpan.</p>
+      <div id="pesan-foto-profil" class="small text-danger d-none" role="status"></div>
+    </div>
+    <label class="form-label" for="profil-nama">Nama</label>
+    <input id="profil-nama" class="form-control mb-3" type="text" maxlength="100" autocomplete="name" required>
+    <label class="form-label" for="profil-email">Email</label>
+    <input id="profil-email" class="form-control mb-3" type="email" readonly>
+    <label class="form-label" for="profil-peran">Peran</label>
+    <input id="profil-peran" class="form-control mb-4" type="text" readonly>
+    <div class="d-flex justify-content-end gap-2">
+      <button id="batal-profil" class="btn btn-outline-secondary" type="button">Batal</button>
+      <button class="btn btn-primary" type="submit">Simpan perubahan</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="dialog-reset-password" class="dialog-reset-password" aria-labelledby="judul-reset-password">
+  <form id="form-reset-password">
+    <h2 id="judul-reset-password" class="h5">Atur ulang password</h2>
+    <p id="pengguna-reset-password" class="text-secondary mb-3"></p>
+    <div id="pesan-reset-password" class="alert alert-danger py-2 d-none" role="alert"></div>
+    <label class="form-label" for="password-reset-baru">Password baru</label>
+    <input id="password-reset-baru" class="form-control mb-3" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+    <label class="form-label" for="password-reset-konfirmasi">Konfirmasi password baru</label>
+    <input id="password-reset-konfirmasi" class="form-control mb-4" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+    <div class="d-flex justify-content-end gap-2">
+      <button id="batal-reset-password" class="btn btn-outline-secondary" type="button">Batal</button>
+      <button class="btn btn-primary" type="submit">Simpan password</button>
+    </div>
+  </form>
+</dialog>
+<script src="JS/materi-content.js?v=1"></script>
+<script src="JS/dashboard.js?v=14"></script>
+</body>
+</html>

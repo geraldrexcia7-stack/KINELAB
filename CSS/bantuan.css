@@ -1,0 +1,42 @@
+.tombol-kembali { font-weight: 600; }
+.bantuan-hero { position: relative; overflow: hidden; margin-bottom: 1.25rem; padding: clamp(1.5rem, 5vw, 3.25rem); border: 1px solid #dfe7ef; border-radius: 22px; background: radial-gradient(circle at 90% 15%, rgba(255,200,61,.19), transparent 30%), linear-gradient(125deg, #fff 0%, #f4f8fc 100%); box-shadow: 0 12px 35px rgba(31,49,71,.06); }
+.bantuan-kicker { color: #1769c2; font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
+.bantuan-hero h1 { max-width: 760px; margin: .55rem 0 .75rem; color: #1f3147; font-size: clamp(1.8rem, 5vw, 3.1rem); line-height: 1.15; }
+.bantuan-hero > p { max-width: 680px; margin-bottom: 1.25rem; color: #596a7d; line-height: 1.7; }
+.pilihan-panduan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+.pilihan-panduan a { display: flex; min-height: 74px; align-items: center; gap: .7rem; padding: .8rem; border: 1px solid #dfe7ef; border-radius: 12px; background: #fff; color: #1f3147; text-decoration: none; transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }
+.pilihan-panduan a:hover, .pilihan-panduan a:focus-visible { transform: translateY(-2px); border-color: #9ebbd6; box-shadow: 0 0 0 3px rgba(23,105,194,.08), 0 8px 20px rgba(31,49,71,.08); outline: none; }
+.pilihan-panduan a span { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 10px; background: #edf4fb; color: #1769c2; font-size: .78rem; font-weight: 700; }
+.pilihan-panduan a strong { font-size: .87rem; line-height: 1.35; }
+.isi-panduan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.kartu-panduan { min-width: 0; padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid #dfe7ef; border-radius: 16px; background: #fff; box-shadow: 0 6px 22px rgba(31,49,71,.045); scroll-margin-top: 1rem; }
+.judul-panduan { display: flex; align-items: center; gap: .8rem; margin-bottom: .9rem; }
+.nomor-panduan, .ikon-panduan { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 12px; background: #1f3147; color: #ffc83d; font-weight: 700; }
+.ikon-panduan { font-size: 1.5rem; }
+.label-panduan { margin: 0 0 .18rem; color: #1769c2; font-size: .65rem; font-weight: 700; letter-spacing: .1em; }
+.judul-panduan h2 { margin: 0; color: #1f3147; font-size: 1.18rem; font-weight: 700; }
+.kartu-panduan > p { color: #596a7d; line-height: 1.7; }
+.langkah-panduan { display: grid; gap: .72rem; margin: 0; padding-left: 1.25rem; color: #425367; line-height: 1.65; }
+.langkah-panduan li { padding-left: .2rem; }
+.langkah-panduan li::marker { color: #1769c2; font-weight: 700; }
+.langkah-panduan code { padding: .12rem .32rem; border: 1px solid #e1e9f1; border-radius: 5px; background: #f5f8fb; color: #1f3147; }
+.catatan-panduan { margin-top: 1rem; padding: .8rem .9rem; border: 1px solid #f1dfaa; border-radius: 10px; background: #fff9e8; color: #67521e; font-size: .9rem; line-height: 1.6; }
+.tautan-panduan { display: inline-flex; gap: .5rem; align-items: center; color: #1769c2; font-weight: 600; text-decoration: none; }
+.tautan-panduan:hover { color: #104c8c; text-decoration: underline; }
+.kartu-akun { grid-column: 1 / -1; }
+.bantuan-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: 1.25rem clamp(1rem, 2.5vw, 1.5rem); border-radius: 14px; background: #1f3147; color: #fff; }
+.bantuan-footer p { margin: 0; line-height: 1.5; }
+.bantuan-footer .btn { flex: 0 0 auto; border: 0; background: #ffc83d; color: #1f3147; font-weight: 700; }
+.bantuan-footer .btn:hover { background: #ffda73; box-shadow: 0 0 0 3px rgba(255,200,61,.2), 0 0 18px rgba(255,200,61,.25); }
+@media (max-width: 767.98px) {
+  .pilihan-panduan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+  .bantuan-hero { border-radius: 16px; }
+  .pilihan-panduan, .isi-panduan { grid-template-columns: 1fr; }
+  .pilihan-panduan a { min-height: 60px; }
+  .kartu-akun { grid-column: auto; }
+  .bantuan-footer { align-items: stretch; flex-direction: column; }
+  .bantuan-footer .btn { width: 100%; }
+  .tombol-kembali { padding-inline: .65rem; font-size: .82rem; }
+}

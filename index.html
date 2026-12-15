@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Belajar Gerak Lurus: GLB dan GLBB</title>
+  <link rel="icon" type="image/png" href="kinelab-ikon.png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="CSS/style.css?v=21" rel="stylesheet">
+</head>
+<body>
+  <div id="alur-masuk" class="alur-masuk d-none" role="dialog" aria-modal="true" aria-labelledby="judul-masuk">
+    <div class="kartu-masuk">
+      <button id="tutup-masuk" class="tutup-masuk" type="button" aria-label="Tutup dan lanjut sebagai tamu" title="Lanjut sebagai tamu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+      <div class="panel-masuk" aria-hidden="true">
+        <img class="logo-masuk" src="kinelab-ikon.png" alt="">
+        <div class="ilustrasi-masuk">
+          <div class="lintasan-gerak lintasan-glb"><span class="label-gerak">GLB</span><span class="titik-gerak"></span></div>
+          <div class="lintasan-gerak lintasan-glbb"><span class="label-gerak">GLBB</span><span class="titik-gerak"></span></div>
+        </div>
+        <h2>Gerak jadi mudah dipahami.</h2>
+        <p>Visualisasikan rumus, lihat prosesnya, dan pelajari fisika dengan langkah yang jelas.</p>
+      </div>
+
+      <div class="form-masuk">
+        <img class="logo-masuk-mobile" src="kinelab-ikon.png" alt="Logo KineLab">
+        <h1 id="judul-masuk">Selamat datang</h1>
+        <p id="deskripsi-masuk" class="subjudul-masuk">Masuk atau buat akun untuk melanjutkan belajar.</p>
+        <details class="demo-akun">
+          <summary>Info akun</summary>
+          <div class="detail-akun-demo">
+            <p>Akun Siswa dan Guru langsung aktif. Permintaan siswa untuk bergabung ke kelas hanya dapat disetujui Guru.</p>
+            <p class="catatan-akun-demo">Akun Admin hanya satu untuk uji coba dan memakai kredensial yang dikonfigurasi server.</p>
+          </div>
+        </details>
+
+        <div class="pilihan-masuk" role="tablist" aria-label="Pilihan masuk">
+          <button id="tab-masuk" class="aktif" type="button" role="tab" aria-selected="true">Masuk</button>
+          <button id="tab-daftar" type="button" role="tab" aria-selected="false">Daftar</button>
+        </div>
+
+        <form id="form-masuk" novalidate>
+          <label class="form-label" for="login-email">Email</label>
+          <input id="login-email" class="form-control" type="email" autocomplete="email" placeholder="nama@email.com">
+          <label class="form-label" for="login-password">Kata sandi</label>
+          <div class="kotak-password">
+            <input id="login-password" class="form-control" type="password" autocomplete="current-password" maxlength="72" placeholder="Minimal 8 karakter">
+            <button id="lihat-login" class="tombol-lihat" type="button" aria-label="Tampilkan kata sandi">Tampilkan</button>
+          </div>
+          <div id="pesan-masuk" class="pesan-masuk d-none" role="alert"></div>
+          <button class="btn btn-primary w-100 tombol-utama" type="submit">Masuk</button>
+          <button id="lupa-password" class="btn btn-link tombol-lupa" type="button">Lupa kata sandi?</button>
+        </form>
+
+        <form id="form-daftar" class="d-none" novalidate>
+          <fieldset>
+            <legend>Pilih peran</legend>
+            <div class="pilihan-peran">
+              <label class="peran aktif">
+                <input type="radio" name="peran" value="Siswa" checked>
+                <span>SISWA</span>
+              </label>
+              <label class="peran">
+                <input type="radio" name="peran" value="Guru">
+                <span>GURU</span>
+              </label>
+              <label class="peran">
+                <input type="radio" name="peran" value="Admin">
+                <span>ADMIN</span>
+              </label>
+            </div>
+          </fieldset>
+          <label class="form-label" for="daftar-nama">Nama lengkap</label>
+          <input id="daftar-nama" class="form-control" type="text" autocomplete="name" placeholder="Masukkan nama Anda">
+          <label class="form-label" for="daftar-kelas">Kelas (opsional)</label>
+          <input id="daftar-kelas" class="form-control" type="text" autocomplete="organization-title" placeholder="Contoh: X IPA 1">
+          <label class="form-label" for="daftar-email">Email</label>
+          <input id="daftar-email" class="form-control" type="email" autocomplete="email" placeholder="nama@email.com">
+          <label class="form-label" for="daftar-password">Kata sandi</label>
+          <div class="kotak-password">
+            <input id="daftar-password" class="form-control" type="password" autocomplete="new-password" maxlength="72" placeholder="Minimal 8 karakter">
+            <button id="lihat-daftar" class="tombol-lihat" type="button" aria-label="Tampilkan kata sandi">Tampilkan</button>
+          </div>
+          <label class="form-check mb-3">
+            <input id="daftar-setuju" class="form-check-input" type="checkbox">
+            <span class="form-check-label">Saya menyetujui pemakaian data dan sudah mendapat izin orang tua/wali jika masih anak.</span>
+          </label>
+          <div id="pesan-daftar" class="pesan-masuk d-none" role="alert"></div>
+          <button class="btn btn-primary w-100 tombol-utama" type="submit">Buat akun</button>
+        </form>
+
+        <div class="pemisah"><span>atau</span></div>
+        <button id="lanjut-tamu" class="btn btn-tamu w-100" type="button">Lanjut sebagai tamu</button>
+        <p class="ketentuan">Tamu dapat membuka materi dasar dan simulasi. Materi dari guru, kelas, dan kuis memerlukan akun siswa.</p>
+      </div>
+    </div>
+  </div>
+
+<nav class="navbar navbar-expand-md navbar-dark jalan sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#" aria-label="KineLab - Beranda"><img class="logo-navbar" src="kinelab-logo.png" alt="KineLab — Kinematika dan Laboratorium Fisika"></a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
+    <div id="menu" class="collapse navbar-collapse justify-content-end">
+      <div class="navbar-nav">
+        <a class="nav-link" href="#materi">Materi</a>
+        <a class="nav-link" href="#simulasi">Simulasi</a>
+        <a class="nav-link" href="#contoh">Contoh</a>
+        <div class="akun-navbar ms-md-2 mt-2 mt-md-0">
+          <button id="tombol-akun" class="btn btn-outline-light" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-akun">
+            <img id="foto-akun" class="d-none" alt="">
+            <span id="nama-akun">Masuk</span>
+          </button>
+          <div id="menu-akun" class="menu-akun d-none" aria-label="Menu akun">
+            <a id="tautan-dashboard" href="dashboard.html">Dashboard</a>
+            <a href="bantuan.html">Bantuan</a>
+            <a href="dashboard.html?settings=profile">Pengaturan</a>
+            <button id="keluar-akun" type="button">Keluar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <header class="py-4 py-lg-5">
+    <h1>Ubah angkanya, lihat benda bergerak</h1>
+    <p class="lead">Pelajari gerak lurus beraturan (GLB) dan gerak lurus berubah beraturan (GLBB).</p>
+    <a class="btn btn-warning fw-semibold" href="#simulasi">Mulai simulasi</a>
+  </header>
+
+  <section id="materi" class="row g-3">
+    <h2>Materi</h2>
+    <article class="col-md-6"><div class="kotak glb" tabindex="0">
+      <h3>GLB: kecepatan tetap</h3>
+      <p>Benda menempuh perpindahan yang sama dalam selang waktu yang sama.</p>
+      <p class="rumus">s = v × t<br>x = x₀ + v × t</p>
+      <div class="keterangan-simbol-materi">
+        <p class="label-simbol-materi">Arti simbol</p>
+        <dl class="daftar-simbol-materi">
+          <div><dt>s</dt><dd>perpindahan (m)</dd></div>
+          <div><dt>v</dt><dd>kecepatan tetap (m/s)</dd></div>
+          <div><dt>x</dt><dd>posisi akhir (m)</dd></div>
+          <div><dt>x₀</dt><dd>posisi awal (m)</dd></div>
+          <div><dt>t</dt><dd>waktu (s)</dd></div>
+        </dl>
+      </div>
+    </div></article>
+    <article class="col-md-6"><div class="kotak glbb" tabindex="0">
+      <h3>GLBB: percepatan tetap</h3>
+      <p>Kecepatan benda berubah secara teratur, bisa bertambah atau berkurang.</p>
+      <p class="rumus">v = v₀ + a × t<br>s = v₀ × t + ½ × a × t²</p>
+      <div class="keterangan-simbol-materi">
+        <p class="label-simbol-materi">Arti simbol</p>
+        <dl class="daftar-simbol-materi">
+          <div><dt>v</dt><dd>kecepatan pada waktu t (m/s)</dd></div>
+          <div><dt>v₀</dt><dd>kecepatan awal (m/s)</dd></div>
+          <div><dt>a</dt><dd>percepatan (m/s²)</dd></div>
+          <div><dt>s</dt><dd>perpindahan (m)</dd></div>
+          <div><dt>t</dt><dd>waktu (s)</dd></div>
+        </dl>
+        <p class="catatan-simbol-materi">Jika benda berbalik arah, jarak tempuh berbeda dari perpindahan.</p>
+      </div>
+    </div></article>
+    <p><b>Jarak</b> adalah panjang seluruh lintasan. <b>Perpindahan</b> adalah perubahan posisi beserta arahnya. x dan s dalam m, v dalam m/s, a dalam m/s², t dalam s.</p>
+    <div class="col-12 materi-guru">
+      <h3>Materi dari guru</h3>
+      <div id="materi-publik" class="row g-3"></div>
+      <p id="pesan-materi-publik" class="small text-secondary mb-0" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="simulasi">
+    <div class="lab-header">
+      <div>
+        <span class="lab-label">Lab fisika interaktif</span>
+        <h2>Simulasi dan kalkulator</h2>
+      </div>
+      <div class="lab-mode" aria-label="Pilih jenis gerak">
+        <button type="button" class="aktif" data-mode="glb">GLB</button>
+        <button type="button" data-mode="glbb">GLBB</button>
+      </div>
+    </div>
+    <p class="lab-petunjuk"><span aria-hidden="true">←</span> Geser area animasi untuk berpindah GLB/GLBB <span aria-hidden="true">→</span></p>
+    <div class="row g-3">
+      <form id="form" class="col-lg-4" novalidate>
+        <label class="form-label" for="mode">Jenis gerak</label>
+        <select id="mode" class="form-select mb-2"><option value="glb">GLB</option><option value="glbb">GLBB</option></select>
+        <label class="form-label" for="x0">Posisi awal x₀ (m)</label>
+        <input id="x0" class="form-control mb-2" value="0">
+        <label class="form-label" for="v0">Kecepatan awal v₀</label>
+        <div class="input-group mb-2">
+          <input id="v0" class="form-control" value="10">
+          <select id="satuan" class="form-select" aria-label="Satuan kecepatan"><option value="1">m/s</option><option value="3.6">km/jam</option></select>
+        </div>
+        <div class="khusus-glbb">
+          <label class="form-label" for="a">Percepatan a (m/s²)</label>
+          <input id="a" class="form-control mb-2" value="2">
+          <label class="form-check"><input id="rem" type="checkbox" class="form-check-input"> Mode pengereman (berhenti saat v = 0)</label>
+          <label class="form-check mb-2"><input id="banding" type="checkbox" class="form-check-input"> Bandingkan dengan GLB</label>
+        </div>
+        <label class="form-label" for="t">Waktu t (s)</label>
+        <input id="t" class="form-control mb-3" value="5">
+        <div id="galat" class="alert alert-danger d-none" role="alert"></div>
+        <button class="btn btn-primary">Jalankan</button>
+        <button type="button" id="jeda" class="btn btn-outline-secondary">Jeda</button>
+        <button type="button" id="ulang" class="btn btn-outline-secondary">Ulangi</button>
+      </form>
+      <div class="col-lg-8">
+        <div id="kanvas" role="img" tabindex="0" aria-label="Animasi gerak benda serta grafik posisi dan kecepatan terhadap waktu. Geser untuk mengganti GLB atau GLBB."></div>
+        <p id="status" class="small" aria-live="polite"></p>
+        <div id="hasil" class="kotak" aria-live="polite">Tekan Jalankan untuk melihat hasil dan langkah perhitungan.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contoh">
+    <h2>Contoh sehari-hari</h2>
+    <p>Hambatan udara dan gesekan diabaikan. Coba hitung dulu sebelum membuka simulasi.</p>
+    <div id="daftar" class="row g-3"></div>
+  </section>
+
+  <section id="faq" class="faq-section" aria-labelledby="judul-faq">
+    <p class="faq-kicker">BUTUH BANTUAN?</p>
+    <h2 id="judul-faq">FAQ</h2>
+    <p class="faq-intro">Temukan jawaban singkat tentang penggunaan KineLab.</p>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Apakah KineLab bisa digunakan tanpa membuat akun?</summary>
+        <p>Bisa. Sebagai tamu, kamu dapat membaca materi dasar GLB/GLBB dan mencoba simulasi. Materi dari guru, kelas, dan kuis memerlukan akun siswa.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Apa perbedaan GLB dan GLBB?</summary>
+        <p>GLB memiliki kecepatan tetap, sedangkan pada GLBB kecepatan berubah karena adanya percepatan tetap. Pilih jenis gerak di simulasi untuk mengatur parameternya.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Bagaimana cara siswa bergabung ke kelas?</summary>
+        <p>Masuk sebagai siswa, buka Dashboard lalu tab Kelas, dan masukkan kode dari guru. Permintaan bergabung perlu disetujui guru sebelum kelas dan kuisnya dapat diakses.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Mengapa materi guru atau kuis belum terlihat?</summary>
+        <p>Pastikan kamu sudah masuk dengan akun siswa, permintaan kelasmu telah disetujui, dan guru sudah menerbitkan materi atau kuis untuk kelas tersebut.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Apakah jarak tempuh tetap dihitung saat benda berbalik arah?</summary>
+        <p>Ya. Simulasi menampilkan jarak tempuh terpisah dari perpindahan. Jarak menjumlahkan seluruh lintasan, sedangkan perpindahan menunjukkan perubahan posisi beserta arahnya.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Di mana saya bisa membuka panduan lengkap?</summary>
+        <p>Jika sudah masuk, klik foto profil lalu pilih Bantuan. Panduan tersebut menjelaskan penggunaan simulasi, kelas siswa, dan fitur guru.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="jalan text-white text-center py-3 mt-5">Project RPLM - KINELAB COPYRIGHT@2026</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script src="JS/physics.js"></script>
+<script src="JS/materi-content.js?v=1"></script>
+<script src="JS/App.js?v=19"></script>
+</body>
+</html>
