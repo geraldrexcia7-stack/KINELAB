@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "admin": "node --env-file=.env buat-admin.js",
-    "start": "node --env-file=.env server.js"
+    "dev": "node --env-file=.env server.js",
+    "start": "node server.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

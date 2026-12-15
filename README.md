@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # KineLab — Pembelajaran Interaktif Fisika
 
 KineLab adalah aplikasi pembelajaran berbasis web untuk membantu siswa memahami konsep kinematika, terutama Gerak Lurus Beraturan (GLB) dan Gerak Lurus Berubah Beraturan (GLBB), melalui materi, simulasi, kelas, dan kuis.
@@ -78,10 +77,16 @@ Buka terminal VS Code di folder proyek, lalu jalankan:
 ```powershell
 cd .\Kine-Lab-Proyek-DB\server
 npm install
-npm start
+npm run dev
 ```
 BUKA INI DI BROWSER GOOGLE CHROME/Edge : http://localhost:3000
 Jika berhasil, terminal menampilkan alamat server. Buka **http://localhost:3000** di browser. Jangan membuka `index.html` langsung menggunakan alamat `file://`, karena aplikasi memerlukan server API.
+
+### Menjalankan pada layanan hosting
+
+Untuk layanan hosting Node.js, gunakan folder `Kine-Lab-Proyek-DB/server/` sebagai root aplikasi, `npm install` sebagai perintah instalasi, dan `npm start` sebagai perintah start. Server menggunakan port yang diberikan melalui `PORT`, atau port 3000 saat dijalankan lokal.
+
+Atur `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD` melalui pengaturan Environment Variables pada layanan hosting. Gunakan database MySQL yang dapat diakses dari layanan tersebut; jangan mengunggah `.env`. Jika layanan hosting menghapus file lokal saat deploy atau restart, siapkan penyimpanan persisten/eksternal untuk lampiran materi.
 
 ## Membuat dan menguji akun
 
@@ -130,7 +135,3 @@ Password tidak dapat ditampilkan kembali. Admin dapat menetapkan password baru m
 - Pastikan server dijalankan dari folder `Kine-Lab-Proyek-DB/server/`, sehingga Node.js membaca `.env` yang benar.
 - Jika baru mengubah file `.env`, hentikan lalu jalankan ulang server.
 - Jangan mengirim isi `.env` atau password ke orang lain saat meminta bantuan.
-=======
-# KINELAB
-KineLab - Kinematics for Physics
->>>>>>> a8e2ca277b0e86cd2bed84968727176deefb6b5d
