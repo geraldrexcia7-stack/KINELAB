@@ -1,0 +1,8 @@
+{
+  "name": "kinelab-deploy",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix Kine-Lab-Proyek-DB/server ci",
+    "start": "npm --prefix Kine-Lab-Proyek-DB/server start"
+  }
+}
